@@ -1,0 +1,526 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>SkillSwap</title><meta name="claude:search" content="SkillSwap is a peer skill exchange app where students trade time credits instead of money. Browse a skill marketplace, book sessions, manage a credit wallet, and create offers as a mentor. Styled as a navy and violet SaaS dashboard; resembles a tutoring marketplace."/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet"/>
+<style>:root{--navy:#0f1535;--navy2:#1a2250;--paper:#faf7f2;--ink:#1c2040;--muted:#6b7090;--violet:#7c5cff;--teal:#14b8a6;--line:#e7e2d9;--bad:#d6335a;--ok:#0f9d8a;--r:16px}
+*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+button,input,select{font:inherit}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:.4em 0}h2{margin:.2em 0 .8em}
+.app{display:flex;min-height:100vh}.side{width:230px;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh}
+.logo{font-weight:800;font-size:1.4rem}.logo span{color:var(--teal)}.side nav{display:flex;flex-direction:column;gap:6px;flex:1}
+.side button{background:none;border:0;color:#c9ceff;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;transition:.2s}
+.side button:hover,.side button.on{background:rgba(124,92,255,.35);color:#fff;transform:translateX(3px)}.side .ghost{border:1px solid #4a548f;text-align:center}
+.main{flex:1;min-width:0}.top{display:flex;justify-content:flex-end;align-items:center;padding:14px 28px;background:#fff;border-bottom:1px solid var(--line);gap:12px;position:sticky;top:0;z-index:5}
+.mnav{display:none;gap:6px;overflow-x:auto;flex:1}.mnav button{border:0;background:#eee9ff;padding:8px 12px;border-radius:999px;white-space:nowrap;cursor:pointer}.mnav button.on{background:var(--violet);color:#fff}
+.who{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--teal));color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem}
+select,input{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-width:0}input:focus,select:focus,button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.pill{background:var(--navy);color:#fff;padding:9px 14px;border-radius:999px;font-weight:600;white-space:nowrap}.sr{display:contents}
+.content{padding:28px;max-width:1150px}.hero{display:flex;gap:24px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:radial-gradient(circle at 80% 20%,rgba(20,184,166,.35),transparent 50%),linear-gradient(135deg,var(--navy),#2b2470);color:#fff;border-radius:24px;padding:40px;margin-bottom:22px}
+.eyebrow{color:var(--teal);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}.roll{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:18px 26px;text-align:center;backdrop-filter:blur(6px)}
+.roll small{display:block;opacity:.8}.roll strong{font-size:1.8rem;letter-spacing:.08em}
+.btn{background:linear-gradient(135deg,var(--violet),#5b8cff);color:#fff;border:0;padding:11px 18px;border-radius:12px;font-weight:600;cursor:pointer;transition:.2s}.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px rgba(124,92,255,.35)}
+.btn:disabled{background:#cfcfd9;cursor:not-allowed}.btn.sm{padding:6px 12px;font-size:.85rem}.btn.ghost2{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.danger{background:var(--bad)}
+.row{display:flex;gap:10px;align-items:center}.row.between{justify-content:space-between}.row.end{justify-content:flex-end;margin-top:16px}.wrap{flex-wrap:wrap}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 4px 18px rgba(20,24,64,.05)}.grid3,.grid4,.cards{display:grid;gap:16px}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}.cards{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.stat small{color:var(--muted)}.stat strong{display:block;font-size:1.7rem;margin-top:4px}.skill{display:flex;flex-direction:column;gap:8px;transition:.2s}.skill:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(20,24,64,.12)}.skill h3{margin:0}
+.tag{background:#eee9ff;color:var(--violet);padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:600}.tag.Booked{background:#fff3d6;color:#9a6a00}.tag.Completed,.tag.Earning{background:#d9f5f0;color:var(--ok)}.tag.Cancelled{background:#ffe3ea;color:var(--bad)}.tag.Refund{background:#e0ecff;color:#2f5fd0}
+.cost{font-weight:800;color:var(--violet)}.meta{display:flex;gap:12px;color:var(--muted);font-size:.88rem;flex-wrap:wrap}.muted{color:var(--muted);margin:0}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:10px;margin-bottom:20px}.scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r)}table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600;background:#fcfaf6}.empty{padding:36px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:var(--r);background:#fff}
+.form{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}.chip{background:#eee9ff;padding:6px 12px;border-radius:999px;font-size:.85rem}.chip button{border:0;background:none;cursor:pointer;color:var(--bad);font-weight:800}
+.overlay{position:fixed;inset:0;background:rgba(10,13,40,.55);display:grid;place-items:center;z-index:20;padding:16px;animation:fade .2s}.modal{background:#fff;border-radius:20px;padding:24px;width:min(520px,100%);max-height:90vh;overflow:auto;animation:pop .2s}.modal.sm{width:min(420px,100%)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.slot{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:.15s}.slot:hover{border-color:var(--violet);background:#f4f1ff}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:14px 20px;border-radius:14px;color:#fff;font-weight:600;z-index:30;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer;animation:pop .2s}.toast.ok{background:var(--ok)}.toast.error{background:var(--bad)}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@media(max-width:900px){.side{display:none}.mnav{display:flex}.content{padding:16px}.top{padding:10px 14px;flex-wrap:wrap}.grid3,.grid4{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}.hero{padding:26px}}
+@media(max-width:520px){.grid3,.grid4,.filters{grid-template-columns:1fr}.who{width:100%;justify-content:space-between}.who select{flex:1}}
+</style></head><body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>"use strict";
+const { useState, useEffect, useMemo, useCallback } = React;
+const ROLL_NUMBER = "2601030016";
+const L = (() => {
+    // Centralised business logic. Every action is pure: (state, input, now) -> {ok, state?, error?}
+    const START = 10, VERSION = 1, STORAGE_KEY = 'skillswap.state.v1';
+    const CATEGORIES = ['Programming', 'Design', 'AI/ML', 'Business', 'Communication', 'Music', 'Languages'];
+    const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
+    const H = 36e5, M = 6e4;
+    const uid = (p) => `${p}-${(globalThis.crypto?.randomUUID?.() ?? (Date.now().toString(36) + Math.random().toString(36).slice(2, 10))).slice(0, 13).toUpperCase()}`;
+    const fail = (error) => ({ ok: false, error });
+    const clone = (s) => JSON.parse(JSON.stringify(s));
+    const endOf = (start, dur) => start + dur * M;
+    function seedState(now = Date.now()) {
+        const members = [['m1', 'Aarav Mehta', 'AM'], ['m2', 'Diya Kapoor', 'DK'], ['m3', 'Kabir Nair', 'KN'], ['m4', 'Isha Verma', 'IV'], ['m5', 'Rohan Das', 'RD']]
+            .map(([id, name, initials]) => ({ id, name, initials, startingCredits: START }));
+        const O = [
+            ['Python for Beginners', 'm1', 'Programming', 'Beginner', 60, 3, 4.8, 24, [2, 300, 1500, 3000]],
+            ['React Components Deep Dive', 'm2', 'Programming', 'Advanced', 60, 5, 4.9, 12, [90, 300, 2900, 4400]],
+            ['UI Design Basics in Figma', 'm3', 'Design', 'Beginner', 30, 2, 4.5, 18, [300, 1600, 4300]],
+            ['Brand Identity Crash Course', 'm4', 'Design', 'Intermediate', 60, 4, 4.2, 9, [320, 2000, 5600]],
+            ['Intro to Machine Learning', 'm5', 'AI/ML', 'Intermediate', 60, 4, 4.7, 31, [120, 1440, 3600]],
+            ['Prompt Engineering Workshop', 'm1', 'AI/ML', 'Beginner', 30, 1, 4.1, 15, [2, 1500, 4000]],
+            ['Startup Pitch Coaching', 'm2', 'Business', 'Advanced', 60, 5, 4.6, 8, [600, 2900, 6000]],
+            ['Excel for Budgeting', 'm3', 'Business', 'Beginner', 30, 1, 3.9, 20, [330, 1700, 3100]],
+            ['Public Speaking Confidence', 'm4', 'Communication', 'Intermediate', 30, 2, 4.4, 27, [180, 1500, 4500]],
+            ['Acoustic Guitar First Songs', 'm5', 'Music', 'Beginner', 60, 3, 4.8, 22, [90, 2800, 5000]],
+            ['Music Theory Essentials', 'm1', 'Music', 'Intermediate', 30, 2, 4.3, 11, [900, 3000]],
+            ['Conversational Spanish', 'm2', 'Languages', 'Beginner', 60, 3, 4.6, 19, [250, 1900, 3500]],
+            ['Japanese Kana Bootcamp', 'm3', 'Languages', 'Beginner', 30, 2, 4.0, 7, [700, 4100]],
+        ];
+        const offers = O.map((o, i) => ({ id: `off-${i + 1}`, title: o[0], mentorId: o[1], category: o[2], level: o[3], duration: o[4], cost: o[5], rating: o[6], ratingCount: o[7],
+            slots: o[8].map((m, j) => ({ id: `off-${i + 1}-s${j + 1}`, start: Math.round((now + m * M) / M) * M })) }));
+        return { version: VERSION, members, offers, bookings: [], transactions: [] };
+    }
+    function validateState(s) {
+        return !!s && s.version === VERSION && ['members', 'offers', 'bookings', 'transactions'].every(k => Array.isArray(s[k])) && s.members.length >= 5
+            && s.offers.every(o => o && Array.isArray(o.slots) && typeof o.cost === 'number') && s.bookings.every(b => b && b.id && b.status);
+    }
+    function loadState(storage = globalThis.localStorage, now = Date.now()) {
+        try {
+            const s = JSON.parse(storage.getItem(STORAGE_KEY));
+            if (validateState(s))
+                return s;
+        }
+        catch { }
+        return seedState(now);
+    }
+    function saveState(s, storage = globalThis.localStorage) { try {
+        storage.setItem(STORAGE_KEY, JSON.stringify(s));
+        return true;
+    }
+    catch {
+        return false;
+    } }
+    const getMember = (s, id) => s.members.find(m => m.id === id);
+    const balance = (s, memberId) => (getMember(s, memberId)?.startingCredits ?? 0) + s.transactions.filter(t => t.memberId === memberId).reduce((a, t) => a + t.amount, 0);
+    const walletStats = (s, id) => {
+        const t = s.transactions.filter(x => x.memberId === id);
+        return { balance: balance(s, id), starting: getMember(s, id)?.startingCredits ?? 0, earned: t.filter(x => x.type === 'Earning').reduce((a, x) => a + x.amount, 0), spent: -t.filter(x => x.type === 'Booking').reduce((a, x) => a + x.amount, 0), refunded: t.filter(x => x.type === 'Refund').reduce((a, x) => a + x.amount, 0) };
+    };
+    const slotTaken = (s, slotId) => s.bookings.some(b => b.slotId === slotId && b.status !== 'Cancelled');
+    const availableSlots = (s, offer, now = Date.now()) => offer.slots.filter(sl => sl.start > now && !slotTaken(s, sl.id)).sort((a, b) => a.start - b.start);
+    const refundFor = (b, now = Date.now()) => (b.start - now >= 2 * H) ? b.cost : Math.floor(b.cost / 2);
+    function bookSession(s, { learnerId, offerId, slotId }, now = Date.now()) {
+        const offer = s.offers.find(o => o.id === offerId), slot = offer?.slots.find(x => x.id === slotId);
+        if (!getMember(s, learnerId))
+            return fail('Unknown member.');
+        if (!offer || !slot)
+            return fail('That offer or slot no longer exists.');
+        if (offer.mentorId === learnerId)
+            return fail('You cannot book your own offer.');
+        if (slot.start <= now)
+            return fail('This slot is in the past.');
+        if (slotTaken(s, slotId))
+            return fail('This slot has already been booked.');
+        const active = s.bookings.filter(b => b.learnerId === learnerId && b.status === 'Booked');
+        if (active.length >= 3)
+            return fail('You already have 3 active booked sessions (the maximum).');
+        const end = endOf(slot.start, offer.duration);
+        if (active.some(b => slot.start < b.end && b.start < end))
+            return fail('This session overlaps with another active session you have booked.');
+        const bal = balance(s, learnerId);
+        if (bal < offer.cost)
+            return fail(`Insufficient credits: you have ${bal}, this session costs ${offer.cost}.`);
+        const n = clone(s), id = uid('BK');
+        if (n.bookings.some(b => b.id === id))
+            return fail('ID collision, please retry.');
+        n.bookings.push({ id, learnerId, mentorId: offer.mentorId, offerId, slotId, title: offer.title, start: slot.start, end, cost: offer.cost, status: 'Booked', createdAt: now, rating: null, refund: 0 });
+        n.transactions.push({ id: uid('TX'), memberId: learnerId, type: 'Booking', at: now, amount: -offer.cost, description: `Booked "${offer.title}"`, bookingId: id });
+        return { ok: true, state: n, bookingId: id };
+    }
+    function cancelSession(s, { bookingId, learnerId }, now = Date.now()) {
+        const b = s.bookings.find(x => x.id === bookingId);
+        if (!b || b.learnerId !== learnerId)
+            return fail('Booking not found.');
+        if (b.status !== 'Booked')
+            return fail(`Only Booked sessions can be cancelled (this one is ${b.status}).`);
+        if (s.transactions.some(t => t.bookingId === bookingId && t.type === 'Refund'))
+            return fail('This booking has already been refunded.');
+        const refund = refundFor(b, now), n = clone(s), nb = n.bookings.find(x => x.id === bookingId);
+        nb.status = 'Cancelled';
+        nb.cancelledAt = now;
+        nb.refund = refund;
+        n.transactions.push({ id: uid('TX'), memberId: learnerId, type: 'Refund', at: now, amount: refund, description: `${refund === b.cost ? 'Full' : 'Partial (50%)'} refund for "${b.title}"`, bookingId });
+        return { ok: true, state: n, refund };
+    }
+    function completeSession(s, { bookingId, mentorId }, now = Date.now()) {
+        const b = s.bookings.find(x => x.id === bookingId);
+        if (!b || b.mentorId !== mentorId)
+            return fail('Booking not found on your offers.');
+        if (b.status !== 'Booked')
+            return fail(`Only Booked sessions can be completed (this one is ${b.status}).`);
+        if (now < b.start)
+            return fail('This session has not started yet.');
+        if (s.transactions.some(t => t.bookingId === bookingId && t.type === 'Earning'))
+            return fail('Earning already recorded for this booking.');
+        const n = clone(s);
+        const nb = n.bookings.find(x => x.id === bookingId);
+        nb.status = 'Completed';
+        nb.completedAt = now;
+        n.transactions.push({ id: uid('TX'), memberId: mentorId, type: 'Earning', at: now, amount: b.cost, description: `Earned from "${b.title}"`, bookingId });
+        return { ok: true, state: n, earned: b.cost };
+    }
+    function rateSession(s, { bookingId, learnerId, rating }) {
+        const b = s.bookings.find(x => x.id === bookingId);
+        if (!b || b.learnerId !== learnerId)
+            return fail('Booking not found.');
+        if (b.status !== 'Completed')
+            return fail('Only Completed sessions can be rated.');
+        if (b.rating !== null)
+            return fail('You have already rated this session.');
+        if (!Number.isInteger(rating) || rating < 1 || rating > 5)
+            return fail('Rating must be a whole number from 1 to 5.');
+        const n = clone(s), o = n.offers.find(x => x.id === b.offerId);
+        if (!o)
+            return fail('Offer not found.');
+        o.rating = Math.round(((o.rating * o.ratingCount + rating) / (o.ratingCount + 1)) * 100) / 100;
+        o.ratingCount += 1;
+        n.bookings.find(x => x.id === bookingId).rating = rating;
+        return { ok: true, state: n };
+    }
+    function createOffer(s, { mentorId, title, category, level, duration, cost, slotStarts }, now = Date.now()) {
+        const t = String(title ?? '').trim();
+        if (!getMember(s, mentorId))
+            return fail('Unknown member.');
+        if (!t)
+            return fail('Skill title is required.');
+        if (t.length > 80)
+            return fail('Title must be 80 characters or fewer.');
+        if (!CATEGORIES.includes(category))
+            return fail('Please choose a valid category.');
+        if (!LEVELS.includes(level))
+            return fail('Please choose a valid level.');
+        if (![30, 60].includes(Number(duration)))
+            return fail('Duration must be 30 or 60 minutes.');
+        const c = Number(cost);
+        if (!Number.isInteger(c) || c < 1 || c > 5)
+            return fail('Credit cost must be a whole number from 1 to 5.');
+        if (!Array.isArray(slotStarts) || !slotStarts.length)
+            return fail('Add at least one time slot.');
+        if (slotStarts.some(x => !Number.isFinite(x)))
+            return fail('One of the slots is not a valid date/time.');
+        if (slotStarts.some(x => x <= now))
+            return fail('All slots must be in the future.');
+        if (new Set(slotStarts).size !== slotStarts.length)
+            return fail('Duplicate slots are not allowed.');
+        const n = clone(s), id = uid('off');
+        n.offers.push({ id, title: t, mentorId, category, level, duration: Number(duration), cost: c, rating: 0, ratingCount: 0, slots: [...slotStarts].sort((a, b) => a - b).map((st, i) => ({ id: `${id}-s${i + 1}`, start: st })) });
+        return { ok: true, state: n, offerId: id };
+    }
+    return { START, VERSION, STORAGE_KEY, CATEGORIES, LEVELS, uid, seedState, validateState, loadState, saveState, getMember, balance, walletStats, slotTaken, availableSlots, refundFor, bookSession, cancelSession, completeSession, rateSession, createOffer };
+})();
+const fmt = (t) => new Date(t).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const NAV = [['home', 'Home'], ['market', 'Marketplace'], ['wallet', 'Wallet'], ['sessions', 'My Sessions'], ['mentor', 'Mentor Desk']];
+function App() {
+    const [s, setS] = useState(() => L.loadState());
+    const [me, setMe] = useState(() => localStorage.getItem('skillswap.member') || 'm1');
+    const [page, setPage] = useState('home');
+    const [toast, setToast] = useState(null);
+    const [confirm, setConfirm] = useState(null);
+    const [bookOffer, setBookOffer] = useState(null);
+    const [now, setNow] = useState(Date.now());
+    useEffect(() => { const t = setInterval(() => setNow(Date.now()), 20000); return () => clearInterval(t); }, []);
+    useEffect(() => { if (!toast)
+        return; const t = setTimeout(() => setToast(null), 4500); return () => clearTimeout(t); }, [toast]);
+    const member = L.getMember(s, me) || s.members[0];
+    const pickMember = (id) => { setMe(id); localStorage.setItem('skillswap.member', id); };
+    // Single entry point for every state change: run logic, persist, toast.
+    const act = useCallback((fn, okMsg) => {
+        const r = fn(s, Date.now());
+        if (!r.ok) {
+            setToast({ t: 'error', m: r.error });
+            return r;
+        }
+        if (!L.saveState(r.state))
+            setToast({ t: 'error', m: 'Saved in memory only: browser storage is unavailable.' });
+        else
+            setToast({ t: 'ok', m: typeof okMsg === 'function' ? okMsg(r) : okMsg });
+        setS(r.state);
+        return r;
+    }, [s]);
+    const ask = (title, body, onOk) => setConfirm({ title, body, onOk });
+    const reset = () => ask('Reset demo data?', 'All bookings, offers, ratings and transactions will be erased and the seed data restored.', () => {
+        const n = L.seedState();
+        L.saveState(n);
+        setS(n);
+        setToast({ t: 'ok', m: 'Demo data has been reset.' });
+    });
+    const bal = L.balance(s, member.id);
+    return (React.createElement("div", { className: "app" },
+        React.createElement("aside", { className: "side" },
+            React.createElement("div", { className: "logo" },
+                React.createElement("span", null, "\u21C4"),
+                " SkillSwap"),
+            React.createElement("nav", null, NAV.map(([k, l]) => React.createElement("button", { key: k, className: page === k ? 'on' : '', onClick: () => setPage(k) }, l))),
+            React.createElement("button", { className: "ghost", onClick: reset }, "Reset demo data")),
+        React.createElement("div", { className: "main" },
+            React.createElement("header", { className: "top" },
+                React.createElement("div", { className: "mnav" }, NAV.map(([k, l]) => React.createElement("button", { key: k, className: page === k ? 'on' : '', onClick: () => setPage(k) }, l))),
+                React.createElement("div", { className: "who" },
+                    React.createElement("div", { className: "avatar" }, member.initials),
+                    React.createElement("label", { className: "sr" },
+                        "Demo member",
+                        React.createElement("select", { value: member.id, onChange: e => pickMember(e.target.value), "aria-label": "Switch demo member" }, s.members.map(m => React.createElement("option", { key: m.id, value: m.id }, m.name)))),
+                    React.createElement("div", { className: "pill", title: "Credit balance" },
+                        "\u25C8 ",
+                        bal,
+                        " credits"))),
+            React.createElement("main", { className: "content" },
+                page === 'home' && React.createElement(Home, { s: s, member: member, bal: bal, go: setPage }),
+                page === 'market' && React.createElement(Market, { s: s, me: member.id, now: now, onBook: setBookOffer }),
+                page === 'wallet' && React.createElement(Wallet, { s: s, me: member.id }),
+                page === 'sessions' && React.createElement(Sessions, { s: s, me: member.id, now: now, act: act, ask: ask }),
+                page === 'mentor' && React.createElement(Mentor, { s: s, me: member.id, now: now, act: act, ask: ask }))),
+        bookOffer && React.createElement(BookModal, { s: s, offer: s.offers.find(o => o.id === bookOffer.id), me: member.id, bal: bal, now: now, onClose: () => setBookOffer(null), onPick: (slot) => ask('Confirm booking', `Book "${bookOffer.title}" on ${fmt(slot.start)} for ${bookOffer.cost} credit(s)? Credits are deducted immediately.`, () => {
+                const r = act((st, n) => L.bookSession(st, { learnerId: member.id, offerId: bookOffer.id, slotId: slot.id }, n), r => `Booked! Your booking ID is ${r.bookingId}.`);
+                if (r.ok)
+                    setBookOffer(null);
+            }) }),
+        confirm && React.createElement("div", { className: "overlay", onClick: () => setConfirm(null) },
+            React.createElement("div", { className: "modal sm", role: "dialog", "aria-modal": "true", onClick: e => e.stopPropagation() },
+                React.createElement("h3", null, confirm.title),
+                React.createElement("p", null, confirm.body),
+                React.createElement("div", { className: "row end" },
+                    React.createElement("button", { className: "btn ghost2", onClick: () => setConfirm(null) }, "Back"),
+                    React.createElement("button", { className: "btn", autoFocus: true, onClick: () => { const f = confirm.onOk; setConfirm(null); f(); } }, "Confirm")))),
+        toast && React.createElement("div", { className: `toast ${toast.t}`, role: "status", onClick: () => setToast(null) },
+            toast.t === 'ok' ? '✓ ' : '⚠ ',
+            toast.m)));
+}
+function Home({ s, member, bal, go }) {
+    const mine = s.bookings.filter(b => b.learnerId === member.id && b.status === 'Booked').length;
+    return (React.createElement("div", null,
+        React.createElement("section", { className: "hero" },
+            React.createElement("div", null,
+                React.createElement("span", { className: "eyebrow" }, "Peer Skill Exchange & Time-Credit Platform"),
+                React.createElement("h1", null,
+                    "Teach what you know.",
+                    React.createElement("br", null),
+                    "Learn what you don\u2019t."),
+                React.createElement("p", null, "Trade your time, not your money. Every student starts with 10 credits."),
+                React.createElement("div", { className: "row" },
+                    React.createElement("button", { className: "btn", onClick: () => go('market') }, "Browse skills"),
+                    React.createElement("button", { className: "btn ghost2", onClick: () => go('mentor') }, "Offer a skill"))),
+            React.createElement("div", { className: "roll" },
+                React.createElement("small", null, "Roll Number"),
+                React.createElement("strong", null, ROLL_NUMBER))),
+        React.createElement("div", { className: "grid3" },
+            React.createElement(Stat, { l: "Your balance", v: `${bal} credits` }),
+            React.createElement(Stat, { l: "Active booked sessions", v: `${mine} / 3` }),
+            React.createElement(Stat, { l: "Skills on offer", v: s.offers.length }))));
+}
+const Stat = ({ l, v }) => React.createElement("div", { className: "card stat" },
+    React.createElement("small", null, l),
+    React.createElement("strong", null, v));
+function Market({ s, me, now, onBook }) {
+    const [q, setQ] = useState(''), [cat, setCat] = useState('All'), [lvl, setLvl] = useState('All'), [sort, setSort] = useState('cheap');
+    const list = useMemo(() => {
+        const nm = (id) => L.getMember(s, id)?.name || '';
+        const t = q.trim().toLowerCase();
+        const r = s.offers.filter(o => (!t || o.title.toLowerCase().includes(t) || nm(o.mentorId).toLowerCase().includes(t)) && (cat === 'All' || o.category === cat) && (lvl === 'All' || o.level === lvl));
+        const by = { cheap: (a, b) => a.cost - b.cost, pricey: (a, b) => b.cost - a.cost, top: (a, b) => b.rating - a.rating, low: (a, b) => a.rating - b.rating };
+        return [...r].sort(by[sort]);
+    }, [s, q, cat, lvl, sort]);
+    return (React.createElement("div", null,
+        React.createElement("h2", null, "Skill Marketplace"),
+        React.createElement("div", { className: "filters" },
+            React.createElement("input", { placeholder: "Search skill or mentor\u2026", value: q, onChange: e => setQ(e.target.value), "aria-label": "Search" }),
+            React.createElement("select", { value: cat, onChange: e => setCat(e.target.value), "aria-label": "Category" },
+                React.createElement("option", null, "All"),
+                L.CATEGORIES.map(c => React.createElement("option", { key: c }, c))),
+            React.createElement("select", { value: lvl, onChange: e => setLvl(e.target.value), "aria-label": "Level" },
+                React.createElement("option", null, "All"),
+                L.LEVELS.map(c => React.createElement("option", { key: c }, c))),
+            React.createElement("select", { value: sort, onChange: e => setSort(e.target.value), "aria-label": "Sort" },
+                React.createElement("option", { value: "cheap" }, "Lowest credit cost"),
+                React.createElement("option", { value: "pricey" }, "Highest credit cost"),
+                React.createElement("option", { value: "top" }, "Highest rating"),
+                React.createElement("option", { value: "low" }, "Lowest rating"))),
+        !list.length ? React.createElement(Empty, { text: "No skills match your filters." }) : React.createElement("div", { className: "cards" }, list.map(o => {
+            const n = L.availableSlots(s, o, now).length, own = o.mentorId === me;
+            return (React.createElement("article", { className: "card skill", key: o.id },
+                React.createElement("div", { className: "row between" },
+                    React.createElement("span", { className: "tag" }, o.category),
+                    React.createElement("span", { className: "cost" },
+                        o.cost,
+                        " \u25C8")),
+                React.createElement("h3", null, o.title),
+                React.createElement("p", { className: "muted" },
+                    "with ",
+                    L.getMember(s, o.mentorId)?.name,
+                    own && ' (you)'),
+                React.createElement("div", { className: "meta" },
+                    React.createElement("span", null, o.level),
+                    React.createElement("span", null,
+                        o.duration,
+                        " min"),
+                    React.createElement("span", null,
+                        "\u2605 ",
+                        o.ratingCount ? o.rating.toFixed(1) : '–',
+                        " (",
+                        o.ratingCount,
+                        ")")),
+                React.createElement("div", { className: "row between" },
+                    React.createElement("span", { className: n ? 'ok' : 'bad' }, n ? `${n} slot${n > 1 ? 's' : ''} available` : 'FULLY BOOKED'),
+                    React.createElement("button", { className: "btn", disabled: !n || own, onClick: () => onBook(o) }, own ? 'Your offer' : n ? 'Book' : 'Unavailable'))));
+        }))));
+}
+function BookModal({ s, offer, me, bal, now, onClose, onPick }) {
+    const slots = L.availableSlots(s, offer, now);
+    return (React.createElement("div", { className: "overlay", onClick: onClose },
+        React.createElement("div", { className: "modal", role: "dialog", "aria-modal": "true", onClick: e => e.stopPropagation() },
+            React.createElement("h3", null, offer.title),
+            React.createElement("p", { className: "muted" },
+                offer.duration,
+                " min \u00B7 ",
+                offer.cost,
+                " credits \u00B7 your balance ",
+                bal),
+            !slots.length ? React.createElement(Empty, { text: "No slots left." }) : React.createElement("div", { className: "slots" }, slots.map(sl => React.createElement("button", { key: sl.id, className: "slot", onClick: () => onPick(sl) }, fmt(sl.start)))),
+            React.createElement("div", { className: "row end" },
+                React.createElement("button", { className: "btn ghost2", onClick: onClose }, "Close")))));
+}
+function Wallet({ s, me }) {
+    const w = L.walletStats(s, me), tx = s.transactions.filter(t => t.memberId === me).sort((a, b) => b.at - a.at);
+    return (React.createElement("div", null,
+        React.createElement("h2", null, "Credit Wallet"),
+        React.createElement("div", { className: "grid4" },
+            React.createElement(Stat, { l: "Current balance", v: w.balance }),
+            React.createElement(Stat, { l: "Starting credits", v: w.starting }),
+            React.createElement(Stat, { l: "Total earned", v: w.earned }),
+            React.createElement(Stat, { l: "Total spent", v: w.spent })),
+        React.createElement("h3", null, "Transaction history"),
+        !tx.length ? React.createElement(Empty, { text: "No transactions yet. Book a session to get started." }) : React.createElement("div", { className: "scroll" },
+            React.createElement("table", null,
+                React.createElement("thead", null,
+                    React.createElement("tr", null,
+                        React.createElement("th", null, "ID"),
+                        React.createElement("th", null, "Type"),
+                        React.createElement("th", null, "Date"),
+                        React.createElement("th", null, "Amount"),
+                        React.createElement("th", null, "Description"),
+                        React.createElement("th", null, "Booking"))),
+                React.createElement("tbody", null, tx.map(t => React.createElement("tr", { key: t.id },
+                    React.createElement("td", null, t.id),
+                    React.createElement("td", null,
+                        React.createElement("span", { className: `tag ${t.type}` }, t.type)),
+                    React.createElement("td", null, fmt(t.at)),
+                    React.createElement("td", { className: t.amount < 0 ? 'bad' : 'ok' },
+                        React.createElement("b", null,
+                            t.amount > 0 ? '+' : '',
+                            t.amount)),
+                    React.createElement("td", null, t.description),
+                    React.createElement("td", null, t.bookingId))))))));
+}
+function Sessions({ s, me, now, act, ask }) {
+    const list = s.bookings.filter(b => b.learnerId === me).sort((a, b) => a.start - b.start);
+    const [stars, setStars] = useState({});
+    return (React.createElement("div", null,
+        React.createElement("h2", null, "My Sessions"),
+        !list.length ? React.createElement(Empty, { text: "You have no sessions yet. Visit the Marketplace to book one." }) : React.createElement("div", { className: "scroll" },
+            React.createElement("table", null,
+                React.createElement("thead", null,
+                    React.createElement("tr", null,
+                        React.createElement("th", null, "Booking"),
+                        React.createElement("th", null, "Skill"),
+                        React.createElement("th", null, "Mentor"),
+                        React.createElement("th", null, "When"),
+                        React.createElement("th", null, "Paid"),
+                        React.createElement("th", null, "Status"),
+                        React.createElement("th", null))),
+                React.createElement("tbody", null, list.map(b => React.createElement("tr", { key: b.id },
+                    React.createElement("td", null, b.id),
+                    React.createElement("td", null, b.title),
+                    React.createElement("td", null, L.getMember(s, b.mentorId)?.name),
+                    React.createElement("td", null, fmt(b.start)),
+                    React.createElement("td", null, b.cost),
+                    React.createElement("td", null,
+                        React.createElement("span", { className: `tag ${b.status}` }, b.status),
+                        b.status === 'Cancelled' && React.createElement("small", null,
+                            " refund ",
+                            b.refund)),
+                    React.createElement("td", null,
+                        b.status === 'Booked' && React.createElement("button", { className: "btn sm danger", onClick: () => {
+                                const r = L.refundFor(b, Date.now());
+                                ask('Cancel this session?', `You will be refunded ${r} of ${b.cost} credit(s)${r < b.cost ? ' (less than 2 hours remain, so 50% rounded down)' : ' (full refund)'}.`, () => act((st, n) => L.cancelSession(st, { bookingId: b.id, learnerId: me }, n), r => `Cancelled. Refunded ${r.refund} credit(s).`));
+                            } }, "Cancel"),
+                        b.status === 'Completed' && (b.rating !== null ? React.createElement("small", null,
+                            "You rated ",
+                            b.rating,
+                            "\u2605") :
+                            React.createElement("span", { className: "row" },
+                                React.createElement("select", { value: stars[b.id] || 5, onChange: e => setStars({ ...stars, [b.id]: +e.target.value }), "aria-label": "Rating" }, [1, 2, 3, 4, 5].map(n => React.createElement("option", { key: n }, n))),
+                                React.createElement("button", { className: "btn sm", onClick: () => act((st) => L.rateSession(st, { bookingId: b.id, learnerId: me, rating: stars[b.id] || 5 }), 'Thanks for rating!') }, "Rate")))))))))));
+}
+const blank = { title: '', category: '', level: '', duration: '60', cost: '2', slots: [], pending: '' };
+function Mentor({ s, me, now, act, ask }) {
+    const [f, setF] = useState(blank);
+    const set = (k, v) => setF(p => ({ ...p, [k]: v }));
+    const addSlot = () => {
+        const t = new Date(f.pending).getTime();
+        if (!f.pending || !Number.isFinite(t))
+            return act(() => ({ ok: false, error: 'Pick a valid date and time first.' }));
+        if (t <= Date.now())
+            return act(() => ({ ok: false, error: 'Slot must be in the future.' }));
+        if (f.slots.includes(t))
+            return act(() => ({ ok: false, error: 'That slot was already added.' }));
+        setF(p => ({ ...p, slots: [...p.slots, t].sort((a, b) => a - b), pending: '' }));
+    };
+    const submit = (e) => { e.preventDefault(); const r = act((st, n) => L.createOffer(st, { mentorId: me, title: f.title, category: f.category, level: f.level, duration: +f.duration, cost: +f.cost, slotStarts: f.slots }, n), 'Offer published to the Marketplace.'); if (r.ok)
+        setF(blank); };
+    const mineOffers = s.offers.filter(o => o.mentorId === me), ids = new Set(mineOffers.map(o => o.id));
+    const received = s.bookings.filter(b => ids.has(b.offerId)).sort((a, b) => a.start - b.start);
+    return (React.createElement("div", null,
+        React.createElement("h2", null, "Mentor Desk"),
+        React.createElement("form", { className: "card form", onSubmit: submit },
+            React.createElement("h3", null, "Create an offer"),
+            React.createElement("input", { placeholder: "Skill title", value: f.title, maxLength: 80, onChange: e => set('title', e.target.value), "aria-label": "Skill title" }),
+            React.createElement("div", { className: "grid4" },
+                React.createElement("select", { value: f.category, onChange: e => set('category', e.target.value), "aria-label": "Category" },
+                    React.createElement("option", { value: "" }, "Category\u2026"),
+                    L.CATEGORIES.map(c => React.createElement("option", { key: c }, c))),
+                React.createElement("select", { value: f.level, onChange: e => set('level', e.target.value), "aria-label": "Level" },
+                    React.createElement("option", { value: "" }, "Level\u2026"),
+                    L.LEVELS.map(c => React.createElement("option", { key: c }, c))),
+                React.createElement("select", { value: f.duration, onChange: e => set('duration', e.target.value), "aria-label": "Duration" },
+                    React.createElement("option", { value: "30" }, "30 minutes"),
+                    React.createElement("option", { value: "60" }, "60 minutes")),
+                React.createElement("input", { type: "number", min: "1", max: "5", step: "1", value: f.cost, onChange: e => set('cost', e.target.value), "aria-label": "Credit cost" })),
+            React.createElement("div", { className: "row" },
+                React.createElement("input", { type: "datetime-local", value: f.pending, onChange: e => set('pending', e.target.value), "aria-label": "Slot" }),
+                React.createElement("button", { type: "button", className: "btn ghost2", onClick: addSlot }, "Add slot")),
+            React.createElement("div", { className: "row wrap" }, f.slots.map(t => React.createElement("span", { key: t, className: "chip" },
+                fmt(t),
+                " ",
+                React.createElement("button", { type: "button", onClick: () => setF(p => ({ ...p, slots: p.slots.filter(x => x !== t) })), "aria-label": "Remove slot" }, "\u00D7")))),
+            React.createElement("button", { className: "btn", type: "submit" }, "Publish offer")),
+        React.createElement("h3", null, "Bookings on your offers"),
+        !received.length ? React.createElement(Empty, { text: "Nobody has booked your offers yet." }) : React.createElement("div", { className: "scroll" },
+            React.createElement("table", null,
+                React.createElement("thead", null,
+                    React.createElement("tr", null,
+                        React.createElement("th", null, "Learner"),
+                        React.createElement("th", null, "Booking"),
+                        React.createElement("th", null, "Skill"),
+                        React.createElement("th", null, "Start"),
+                        React.createElement("th", null, "Credits"),
+                        React.createElement("th", null, "Status"),
+                        React.createElement("th", null))),
+                React.createElement("tbody", null, received.map(b => React.createElement("tr", { key: b.id },
+                    React.createElement("td", null, L.getMember(s, b.learnerId)?.name),
+                    React.createElement("td", null, b.id),
+                    React.createElement("td", null, b.title),
+                    React.createElement("td", null, fmt(b.start)),
+                    React.createElement("td", null, b.cost),
+                    React.createElement("td", null,
+                        React.createElement("span", { className: `tag ${b.status}` }, b.status)),
+                    React.createElement("td", null, b.status === 'Booked' && React.createElement("button", { className: "btn sm", onClick: () => ask('Mark as completed?', `You will earn ${b.cost} credit(s) from ${L.getMember(s, b.learnerId)?.name}.`, () => act((st, n) => L.completeSession(st, { bookingId: b.id, mentorId: me }, n), r => `Completed. You earned ${r.earned} credit(s).`)) }, "Mark completed"))))))),
+        React.createElement("h3", null, "Your offers"),
+        !mineOffers.length ? React.createElement(Empty, { text: "You have not created any offers." }) : React.createElement("div", { className: "row wrap" }, mineOffers.map(o => React.createElement("span", { key: o.id, className: "chip" },
+            o.title,
+            " \u00B7 ",
+            L.availableSlots(s, o, now).length,
+            " free slots")))));
+}
+const Empty = ({ text }) => React.createElement("div", { className: "empty" }, text);
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App, null));
+</script></body></html>
